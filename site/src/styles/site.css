@@ -42,7 +42,6 @@
 
 /* Mea Culpa draws above the letters. No fixed height, so the word can sit in the middle of the bar. */
 .site-brand {
-  display: inline-block;
   height: auto;
   font-family: "Mea Culpa", cursive;
   font-size: 46px;
@@ -50,6 +49,21 @@
   color: #000;
   white-space: nowrap;
   text-decoration: none;
+}
+
+.mkdf-logo-wrapper a.site-brand,
+.mkdf-mobile-header .mkdf-mobile-logo-wrapper a.site-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+/* The theme forces logo images to fill the link. This keeps the dancer the height of the capital P. */
+.mkdf-logo-wrapper a .site-mark {
+  display: block;
+  width: auto;
+  height: 1em;
+  max-height: none;
 }
 
 .mkdf-sticky-header .site-brand {
@@ -132,6 +146,7 @@
 /* Every script heading uses Mea Culpa. Sizes and colors stay as they are, except the hero line above. */
 .mkdf-section-title-holder span.mkdf-st-text,
 .mkdf-testimonials-holder .mkdf-testimonials-heading,
+.home-quotes-heading,
 .mkdf-counter-holder .mkdf-counter,
 .mkdf-countdown .countdown-row .countdown-section .countdown-amount,
 .mkdf-image-with-text-holder span.mkdf-iwt-title,
@@ -189,21 +204,207 @@
   padding: 93px 0 40px;
 }
 
+#schedule {
+  scroll-margin-top: 120px;
+}
+
+.terms-hero {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 280px;
+  padding: 64px 24px;
+  background-color: #f6eee9;
+  background-size: cover;
+  background-repeat: no-repeat;
+  background-position: center;
+  text-align: center;
+}
+
+.terms-hero-copy {
+  position: relative;
+  z-index: 1;
+  max-width: 720px;
+}
+
+.terms-hero-script {
+  margin: 0;
+  font-family: "Mea Culpa", cursive;
+  font-size: 48px;
+  line-height: 1.1;
+  color: #4a4542;
+}
+
+.terms-hero h1 {
+  margin: 6px 0 0;
+  font-size: 28px;
+  font-weight: 500;
+  letter-spacing: 0.22em;
+  line-height: 1.3;
+  text-transform: uppercase;
+  color: #2c2c2c;
+}
+
+.terms-ornament {
+  display: block;
+  width: 86px;
+  height: 14px;
+  margin: 12px auto 8px;
+  background:
+    linear-gradient(#b9a09a, #b9a09a) left center / 28px 1px no-repeat,
+    linear-gradient(#b9a09a, #b9a09a) right center / 28px 1px no-repeat,
+    radial-gradient(circle, #c4aaa4 45%, transparent 46%) center / 8px 8px no-repeat;
+}
+
+.terms-hero-sub {
+  margin: 0;
+  color: #6a6562;
+  font-size: 14px;
+  letter-spacing: 0.04em;
+}
+
+.terms-body {
+  max-width: 860px;
+  margin: 0 auto;
+  padding: 64px 28px 88px;
+  background: #fbf7f5;
+}
+
+.terms-page {
+  background: #fbf7f5;
+}
+
+.terms-section + .terms-section {
+  margin-top: 28px;
+  padding-top: 28px;
+  border-top: 1px solid #e7ddd8;
+}
+
+.terms-section-head {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 16px;
+}
+
+.terms-number {
+  flex: 0 0 auto;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: #f3e4e1;
+  color: #b08984;
+  font-size: 16px;
+  line-height: 36px;
+  text-align: center;
+}
+
+.terms-section h2 {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 500;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: #2c2c2c;
+}
+
+.terms-lead {
+  margin-bottom: 36px;
+}
+
+.terms-text,
+.terms-list {
+  margin: 0 0 0 52px;
+  color: #5c5856;
+  font-size: 15px;
+  line-height: 1.7;
+}
+
+.terms-lead .terms-text {
+  margin-left: 0;
+}
+
+.terms-text + .terms-text,
+.terms-text + .terms-list,
+.terms-list + .terms-text {
+  margin-top: 12px;
+}
+
+.terms-text a {
+  color: #3a3634;
+  text-decoration: underline;
+}
+
+.terms-list {
+  padding: 0;
+  list-style: none;
+}
+
+.terms-list li {
+  position: relative;
+  margin: 0 0 10px;
+  padding-left: 16px;
+}
+
+.terms-list li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0.65em;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: #c4aaa4;
+}
+
+.terms-list ul {
+  margin: 8px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.terms-text strong,
+.terms-list strong {
+  font-weight: 600;
+  color: #3a3634;
+}
+
 .home-intro {
   padding: 150px 0;
 }
 
+/* A fixed short height was cropping the dancers' heads, worst when the photo goes full width. */
 .home-intro-photo img {
-  height: 460px;
+  height: auto;
+  object-fit: contain;
+  object-position: center top;
   box-shadow: 20px 20px 0 #fdd8d6;
 }
 
 .home-counters {
-  background-size: cover;
-  background-position: center;
+  position: relative;
+  overflow: hidden;
   padding: 156px 0 135px;
   color: #fff;
   text-align: center;
+}
+
+.home-counters-photo {
+  position: absolute;
+  left: 0;
+  width: 100%;
+  top: -70%;
+  height: 240%;
+  background-image: url("/demo/h1-parallax-1.jpg");
+  background-size: cover;
+  background-position: center;
+  pointer-events: none;
+}
+
+.home-counters-content {
+  position: relative;
+  z-index: 1;
 }
 
 .home-counters .mkdf-counter,
@@ -218,44 +419,216 @@
   box-sizing: border-box;
 }
 
+.home-merch {
+  margin-top: 56px;
+}
+
+.home-merch .mkdf-events-list-wrapper {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.home-merch .mkdf-events-list-item {
+  float: none;
+  width: 33.333%;
+}
+
+/* The pink offset is styled on a link. These photos are not links. */
+.home-merch .mkdf-merch-photo {
+  position: relative;
+  z-index: 50;
+  display: block;
+}
+
+.home-merch .mkdf-merch-photo .mkdf-moving-image-holder {
+  position: relative;
+  overflow: hidden;
+  width: 100%;
+  height: 100%;
+}
+
+.home-merch .mkdf-merch-photo img {
+  width: 100%;
+  height: 260px;
+  object-fit: cover;
+  object-position: center;
+  transform: scale(1.12);
+}
+
+.home-merch .merch-heading {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.home-merch .merch-heading .mkdf-events-list-item-title {
+  margin: 0;
+}
+
+.home-merch .merch-price {
+  flex: none;
+  color: #000;
+  font-family: "Montserrat", sans-serif;
+  font-size: 16px;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+}
+
+.merch-note {
+  clear: both;
+  margin: 6px 0 0;
+  text-align: center;
+  color: #6c6c6c;
+  font-size: 16px;
+  line-height: 1.6;
+}
+
 .events-page .mkdf-events-list-item {
   width: 33.333%;
 }
 
-.quote-slide {
-  text-align: center;
-  max-width: 760px;
-  margin: 0 auto;
-}
-
-.quote-nav {
-  display: flex;
-  justify-content: center;
-  gap: 8px;
-  margin-top: 24px;
-}
-
-.quote-nav button {
-  width: 9px;
-  height: 9px;
-  border-radius: 50%;
-  border: 1px solid #000;
-  background: transparent;
-  cursor: pointer;
-}
-
-.quote-nav button.is-active {
-  background: #000;
-}
-
 .home-quotes {
+  position: relative;
+  overflow: hidden;
+  padding: 96px 24px;
+}
+
+.home-quotes-photo {
+  position: absolute;
+  left: 0;
+  width: 100%;
+  /* Taller than the section so the picture can slide without showing a blank edge. */
+  top: -70%;
+  height: 240%;
+  background-image: url("/demo/h1-parallax-2.jpg");
   background-size: cover;
+  background-position: center 30%;
+  pointer-events: none;
+}
+
+.home-quotes-card {
+  position: relative;
+  z-index: 1;
+  box-sizing: border-box;
+  width: calc(100% - 160px);
+  max-width: 860px;
+  margin: 0 auto;
+  padding: 46px 88px 42px;
+  background-color: #fdd8d6;
+  text-align: center;
+}
+
+.home-quotes-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image: url("../../../plugins/arabesque-core/assets/img/testimonials-pattern.svg");
+  background-repeat: no-repeat;
   background-position: center;
-  padding: 40px 0 80px;
+  background-size: 1500px auto;
+  pointer-events: none;
+}
+
+.home-quotes-copy {
+  position: relative;
+  z-index: 1;
+}
+
+.home-quotes-heading {
+  display: block;
+  font-size: 68px;
+  line-height: 1.15;
+  color: #000;
+}
+
+.home-quotes-text {
+  max-width: 540px;
+  margin: 18px auto 0;
+  color: #4a4a4a;
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 1.65;
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+.home-quotes-author {
+  display: block;
+  margin-top: 18px;
+  color: #000;
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.home-quotes-dashes {
+  display: block;
+  margin-top: 12px;
+  color: #000;
+  font-size: 14px;
+  letter-spacing: 0.35em;
+}
+
+.home-quotes-arrow {
+  position: absolute;
+  top: 50%;
+  z-index: 2;
+  width: 44px;
+  height: 44px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: #000;
+  font-size: 28px;
+  line-height: 44px;
+  cursor: pointer;
+  transform: translateY(-50%);
+}
+
+.home-quotes-arrow.is-prev {
+  left: 22px;
+}
+
+.home-quotes-arrow.is-next {
+  right: 22px;
+}
+
+/* Same gap under the title line as the merchandise row. */
+.home-team {
+  margin-top: 56px;
 }
 
 .mkdf-team-image img {
-  height: 320px;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1;
+  object-fit: cover;
+  object-position: center;
+}
+
+/* Same bottom black gap the other portraits already have inside the photo. */
+.mkdf-team-image.is-bottom-inset {
+  background: #000;
+  aspect-ratio: 1;
+  line-height: 0;
+}
+
+.mkdf-team-image.is-bottom-inset img {
+  height: 91%;
+  aspect-ratio: auto;
+  object-position: center top;
+}
+
+.mkdf-team-note {
+  margin: 10px auto 0;
+  max-width: 260px;
+  color: #6c6c6c;
+  font-size: 14px;
+  line-height: 1.5;
 }
 
 .mkdf-team-social-holder {
@@ -328,30 +701,194 @@
   text-transform: lowercase;
 }
 
+.timetable-wrap {
+  margin: 48px auto 0;
+  max-width: 920px;
+}
+
 table.tt_timetable {
   width: 100%;
+  border-collapse: collapse;
+  table-layout: fixed;
+  background: #fff;
 }
 
 table.tt_timetable th,
 table.tt_timetable td {
-  padding: 18px 8px;
+  padding: 22px 16px;
   text-align: center;
-  border: 1px solid #eee;
+  border: 1px solid #ece8e8;
+  vertical-align: middle;
 }
 
-table.tt_timetable .event_header {
+table.tt_timetable th {
+  font-weight: 500;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  font-size: 12px;
+  background: #fff;
+}
+
+table.tt_timetable tr.is-alt td {
+  background: #fbf9f9;
+}
+
+table.tt_timetable .event_container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+}
+
+.timetable-wrap .event_header {
   color: #000;
   font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  font-size: 12px;
+  line-height: 1.45;
+}
+
+.timetable-wrap .event_time {
+  color: #8a8a8a;
+  font-size: 13px;
+  letter-spacing: 0.02em;
+}
+
+.schedule-stack {
+  display: none;
+}
+
+.schedule-note {
+  margin: 16px auto 0;
+  max-width: 640px;
+  text-align: center;
+  color: #6c6c6c;
+  font-size: 14px;
+  line-height: 1.6;
 }
 
 .page-wrap {
   padding-bottom: 80px;
 }
 
+.footer-email {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  margin: 0 0 18px;
+}
+
+.footer-email .ion-ios-email-outline {
+  font-size: 18px;
+  color: #fff;
+}
+
+.footer-studio {
+  margin: 0 0 6px;
+  color: #fff;
+  font-family: "Montserrat", sans-serif;
+  font-size: 16px;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.footer-address {
+  margin: 0;
+  color: #dddcdc;
+  font-size: 15px;
+  line-height: 1.7;
+}
+
+.footer-icons {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 18px;
+  margin: 18px 0 0;
+}
+
+.footer-icons a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  color: #fff;
+  font-size: 24px;
+  line-height: 1;
+  text-decoration: none;
+}
+
+.footer-icons a:hover {
+  color: #f7c1c4;
+}
+
+.footer-rad {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 180px;
+}
+
+.footer-rad img {
+  display: block;
+  width: 100%;
+  max-width: 340px;
+  height: auto;
+}
+
+@media (max-width: 1024px) {
+  .home-merch .mkdf-events-list-item {
+    width: 50%;
+  }
+
+  /* Stacked cards were sitting flush under the name above them. */
+  .home-team .mkdf-eh-item + .mkdf-eh-item {
+    margin-top: 48px;
+  }
+}
+
 @media (max-width: 768px) {
-  .mkdf-events-list .mkdf-events-list-item,
-  .events-page .mkdf-events-list-item {
+  .home-quotes {
+    padding: 48px 16px;
+  }
+
+  .home-quotes-card {
     width: 100%;
+    padding: 32px 48px 28px;
+  }
+
+  .home-quotes-heading {
+    font-size: 48px;
+  }
+
+  .home-quotes-copy {
+    padding: 0 22px;
+  }
+
+  .home-quotes-arrow {
+    font-size: 22px;
+  }
+
+  .home-quotes-arrow.is-prev {
+    left: 6px;
+  }
+
+  .home-quotes-arrow.is-next {
+    right: 6px;
+  }
+
+  .mkdf-events-list .mkdf-events-list-item,
+  .events-page .mkdf-events-list-item,
+  .home-merch .mkdf-events-list-item {
+    width: 100%;
+  }
+
+  .home-merch .mkdf-merch-photo img {
+    height: 320px;
   }
 
   .form-row,
@@ -366,5 +903,61 @@ table.tt_timetable .event_header {
 
   .home-intro {
     padding: 70px 0;
+  }
+
+  .schedule-grid {
+    display: none;
+  }
+
+  .schedule-stack {
+    display: block;
+  }
+
+  .schedule-stack-day {
+    margin-top: 18px;
+    border: 1px solid #ece8e8;
+  }
+
+  .schedule-stack-day h3 {
+    margin: 0;
+    padding: 16px;
+    text-align: center;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    font-size: 12px;
+    font-weight: 500;
+    border-bottom: 1px solid #ece8e8;
+  }
+
+  .schedule-stack-row {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+    padding: 16px;
+    border-top: 1px solid #ece8e8;
+  }
+
+  .schedule-stack-row:nth-child(even) {
+    background: #fbf9f9;
+  }
+
+  .terms-hero {
+    min-height: 220px;
+    padding: 40px 20px;
+  }
+
+  .terms-hero-script {
+    font-size: 36px;
+  }
+
+  .terms-hero h1 {
+    font-size: 18px;
+    letter-spacing: 0.12em;
+  }
+
+  .terms-text,
+  .terms-list {
+    margin-left: 0;
   }
 }

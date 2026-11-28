@@ -11,8 +11,8 @@
                 <Separator />
                 <p style="font-size: 20px; line-height: 30px; color: #6c6c6c">{{ intro.lead }}</p>
                 <p>{{ intro.body }}</p>
-                <router-link class="mkdf-btn mkdf-btn-simple mkdf-btn-underline" to="/about">
-                  <span class="mkdf-btn-text">read more</span>
+                <router-link class="mkdf-btn mkdf-btn-simple mkdf-btn-underline" to="/teachers">
+                  <span class="mkdf-btn-text">Our Tachers</span>
                 </router-link>
               </div>
             </div>
@@ -27,46 +27,62 @@
         </div>
       </div>
     </section>
-    <DanceGallery :items="danceItems.slice(0, 6)" />
-    <section class="home-block">
+    <section id="schedule" class="home-block">
       <div class="mkdf-row-grid-section">
-        <SectionTitle small="callendar" title="Ballerina school monthly" center />
+        <SectionTitle small="calendar" title="class schedule" center />
         <Separator center />
+        <Timetable />
       </div>
     </section>
-    <Timetable />
     <Counters />
     <section class="home-block">
       <div class="mkdf-row-grid-section">
-        <SectionTitle small="callendar" title="Ballerina school monthly" center />
+        <SectionTitle small="shop" title="our merchandise" center />
         <Separator center />
-        <EventsList :events="homeEvents" />
+        <MerchList :items="merch" />
+        <p class="merch-note">Merch can be purchased through Tracy.</p>
       </div>
     </section>
     <Quotes />
     <section class="home-block">
       <div class="mkdf-row-grid-section">
-        <SectionTitle small="staff" title="Meet our team" center />
+        <SectionTitle small="sharing the beauty of ballet" title="The people behind the passion" center />
         <Separator center />
         <TeamRow />
       </div>
     </section>
-    <VideoBand />
-    <ContactForm />
   </div>
 </template>
 
 <script setup>
+import { onMounted, onUnmounted } from "vue";
+import { useRoute } from "vue-router";
 import HeroSlider from "../components/HeroSlider.vue";
 import SectionTitle from "../components/SectionTitle.vue";
 import Separator from "../components/Separator.vue";
-import DanceGallery from "../components/DanceGallery.vue";
 import Timetable from "../components/Timetable.vue";
 import Counters from "../components/Counters.vue";
-import EventsList from "../components/EventsList.vue";
+import MerchList from "../components/MerchList.vue";
 import Quotes from "../components/Quotes.vue";
 import TeamRow from "../components/TeamRow.vue";
-import VideoBand from "../components/VideoBand.vue";
-import ContactForm from "../components/ContactForm.vue";
-import { danceItems, homeEvents, intro } from "../data/content.js";
+import { intro, merch } from "../data/content.js";
+
+const route = useRoute();
+let timer;
+
+function jumpToSchedule() {
+  if (route.hash !== "#schedule") return;
+  const el = document.getElementById("schedule");
+  if (!el) return;
+  const top = el.getBoundingClientRect().top + window.scrollY - 120;
+  window.scrollTo({ top, behavior: "auto" });
+}
+
+onMounted(() => {
+  jumpToSchedule();
+  // Photos above the schedule can change the page height after the first jump.
+  timer = setTimeout(jumpToSchedule, 300);
+});
+
+onUnmounted(() => clearTimeout(timer));
 </script>

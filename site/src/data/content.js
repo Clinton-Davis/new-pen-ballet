@@ -1,14 +1,20 @@
 import littleDancer from "../images/little_dancerD.jpg";
 import dancerOnRock from "../images/Dancer_on_rock-min.png";
 import landingSunset from "../images/landingSunset.png";
+import tracy from "../images/tracy500x500.png";
+import leilani from "../images/Leilani500x500.png";
+import nicolene from "../images/Nicolene500.png";
+import toteBag from "../images/murch/Totbag.jpeg";
+import waterBottle from "../images/murch/waterbottle.jpeg";
+import coffeeCup from "../images/murch/coffeCup.jpeg";
+import keyring from "../images/murch/keyrng.jpeg";
+import fridgeMagnets from "../images/murch/Fridge_magents.jpeg";
 
 export const menu = [
   { label: "Home", to: "/" },
-  { label: "Blog", to: null },
-  { label: "Pages", to: "/about" },
-  { label: "Portfolio", to: "/gallery" },
-  { label: "Elements", to: null },
-  { label: "Shop", to: null },
+  { label: "About", to: "/about" },
+  { label: "Schedule", to: "/#schedule" },
+  { label: "Teachers", to: "/teachers" },
 ];
 
 export const slides = [
@@ -27,7 +33,7 @@ export const slides = [
     title: "Dance. Grow. Shine.",
     text: "Every step builds confidence, every movement tells a story, and every class brings new possibilities.",
     button: "Explore the journey",
-    to: "/gallery",
+    to: "/#schedule",
   },
   {
     image: landingSunset,
@@ -35,15 +41,15 @@ export const slides = [
     title: "Your stage. Your story.",
     text: "From the first plié to the joy of performing, discover a world where confidence, creativity and dreams flourish.",
     button: "Join our dance family",
-    to: "/contact",
+    to: "/about",
   },
 ];
 
 export const intro = {
   small: "dance with us",
-  title: "ballet is my dream",
-  lead: "Lorem ipsum dolor sit amet, consectetur adipis cinelit, sed do eiusmod tempor incididunt labore et dolore ali.",
-  body: "Lorem ipsum dolor sit amet, consectetur adipis cingelit, sed do eiusmod tempor incidi. dunt u labore et dolore magna aliqua. Ut enim ad minim. veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Lorem ipsum dolor sit amet consectetur adipis",
+  title: "ballet is our dream",
+  lead: "At Peninsula Ballet, we believe ballet is about so much more than dance. It's about discovering confidence, developing creativity and giving every child the opportunity to express themselves through movement.",
+  body: "Through every class, children build friendships, learn the value of perseverance and teamwork, and develop skills that extend far beyond the ballet studio. With 15 years of passion and dedication to teaching, we're proud to help nurture each child's love of dance, one step at a time.",
   image: "/demo/h1-img-1.jpg",
 };
 
@@ -62,21 +68,19 @@ export const danceItems = [
   { title: "Dance & smile", image: "/demo/port-gallery-m-11.jpg", text: danceBlurb },
 ];
 
-export const days = ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"];
-
-// Hour slots are not stored in the theme export. These match the live Main Home grid.
-export const timetable = [
-  ["09 - 10", "Ballet", "Modern", "History", "", "", "Modern", ""],
-  ["10 - 11", "", "Ballet", "Music", "Ballet", "Theory", "", "Music"],
-  ["15 - 16", "Music", "Modern", "", "Ballet", "", "Modern", "Music"],
-  ["18 - 19", "Modern", "", "Ballet", "History", "Theory", "", ""],
-];
-
 export const counters = [
   { digit: 41, title: "Shows on ice" },
   { digit: 219, title: "Students" },
   { digit: 17, title: "Musicians" },
   { digit: 35, title: "Teachers" },
+];
+
+export const merch = [
+  { title: "Tote bag", image: toteBag, price: "R180" },
+  { title: "Water bottle", image: waterBottle, price: "R120" },
+  { title: "Coffee cup", image: coffeeCup, price: "R60" },
+  { title: "Keyring", image: keyring, focus: "center 85%", price: "R30" },
+  { title: "Fridge magnets", image: fridgeMagnets, price: "R40" },
 ];
 
 export const homeEvents = [
@@ -110,10 +114,26 @@ export const quotes = [
 ];
 
 export const team = [
-  { name: "Carrie Jameson", role: "Scene professor", image: "/demo/h1-team-1.jpg" },
-  { name: "Pier Luis", role: "Dance professor", image: "/demo/h1-team-2.jpg" },
-  { name: "Melisa Ford", role: "Theory professor", image: "/demo/h1-team-3.jpg" },
-  { name: "Adèle Luis", role: "Ballet professor", image: "/demo/h1-team-4.jpg" },
+  {
+    name: "Tracy Chaston",
+    role: "Co-Owner/Teacher",
+    note: "The Royal Academy of Dance registered teacher",
+    image: tracy,
+  },
+  {
+    name: "Leilani Beer",
+    role: "Co-Owner/Teacher",
+    note: "The Royal Academy of Dance registered teacher",
+    image: leilani,
+  },
+  {
+    name: "Nicolene Van Der Poll",
+    role: "Teacher",
+    note: "Cape Academy of Dramatic Arts (CADA)",
+    image: nicolene,
+    // Her photo fills the frame. The other two already have black space under the person.
+    insetBottom: true,
+  },
 ];
 
 export const socials = [
@@ -142,8 +162,177 @@ export const aboutItems = [
   },
 ];
 
-export const news = [
-  { title: "Charming body language", date: "14. 01. 2019." },
-  { title: "Today may be just like", date: "14. 01. 2019." },
-  { title: "Rhythm, mind & footsteps", date: "14. 01. 2019." },
-];
+export const termsPage = {
+  script: "Peninsula Ballet School",
+  title: "Terms and Conditions",
+  subtitle: "Guidelines for Participation, Payments, Attendance, and Conduct",
+  sections: [
+    {
+      number: "1",
+      title: "Payment Terms",
+      items: [
+        "Ballet fees may be paid <strong>per month</strong> on the 1st of the month, or <strong>per term in advance</strong> within the first two weeks of the ballet term.",
+        "Ballet terms follow the <strong>Western Cape Education Department (WCED)</strong> School terms and may commence in the second week of the WCED school term.",
+        "<strong>EFT payments</strong> may be made: Payment details will follow after successful enrolment.",
+        "<strong>Cash payments</strong> are also accepted.",
+        "<strong>A written term's notice is required</strong> to terminate classes, or a term's fees will be charged in lieu thereof.",
+        "<strong>No refunds</strong> will be given under any circumstances.",
+      ],
+    },
+    {
+      number: "2",
+      title: "Attendance & Conduct",
+      items: [
+        "Regular and committed attendance is encouraged and is important for progress. A formal watching day is held at the end of each term to view student progress.",
+        "Students must arrive on time for classes and be prepared with the appropriate dancewear and footwear.",
+        "Respect must be shown to teachers, fellow students, and staff at all times.",
+        "Disruptive behavior will not be tolerated, and students may be asked to leave a class if they do not follow instructions.",
+        "Parents should refrain from interrupting classes and should communicate concerns with teachers privately at an appropriate time.",
+        "Personal belongings must be kept in designated areas, and the school is not responsible for lost or stolen items.",
+      ],
+    },
+    {
+      number: "3",
+      title: "Class Cancellation Policy",
+      text: "In the event of class cancellations due to unforeseen circumstances, Peninsula Ballet School will notify students and parents as soon as possible. By default, <strong>no make-up classes will be offered</strong>. However, in special circumstances, the school may choose to offer a make-up session at their discretion.",
+    },
+    {
+      number: "4",
+      title: "Liability & Safety",
+      items: [
+        "RAD registered teachers are trained in <strong>Safe Dance Practice</strong>. While upholding this ethic, the Peninsula Ballet School and its teachers will <strong>not be held responsible</strong> for any losses or injuries sustained on the premises or any venue occupied by the studio.",
+        {
+          text: "The teachers of Peninsula Ballet have the right to refuse entry to anyone they feel:",
+          children: ["Endangers the health and safety of themselves or other students."],
+        },
+        "The parent/guardian is responsible for informing the teacher of any limitation (physical or emotional) which may prevent full participation in class.",
+      ],
+    },
+    {
+      number: "5",
+      title: "Children's Privacy and Parental Consent",
+      text: "As Peninsula Ballet School provides services to children, we are committed to protecting minors' privacy.",
+      items: [
+        "If you are under 18 years old, you may only provide personal information with parental or guardian consent.",
+        "Parents or guardians may request access to, modification of, or deletion of their child's personal data at any time.",
+      ],
+    },
+  ],
+};
+
+export const privacyPage = {
+  script: "Peninsula Ballet School",
+  title: "Privacy Policy",
+  subtitle: "Effective Date: 14/02/2025",
+  lead: [
+    "Peninsula Ballet School (\"we\", \"our\", or \"us\") is committed to protecting your personal information and ensuring that your privacy is safeguarded.",
+    "This Privacy Policy explains how we collect, use, store, share, and protect your personal information in accordance with the Protection of Personal Information Act (POPIA) of South Africa.",
+  ],
+  sections: [
+    {
+      number: "1",
+      title: "Collection of Personal Information",
+      text: "We collect and process personal information to provide our services, improve our offerings, and comply with legal obligations. The types of personal information we collect include, but are not limited to:",
+      items: [
+        "Full name",
+        "Email address",
+        "Phone number",
+        "Residential address",
+        "Emergency contact details",
+        "Child's name and age (for student enrolment)",
+        "Payment and billing details (if applicable)",
+      ],
+      closing: "We collect this information directly from you when you register, contact us, or use our website.",
+    },
+    {
+      number: "2",
+      title: "Legal Basis for Processing",
+      text: "We process your personal information based on:",
+      items: [
+        "Your <strong>consent</strong> (e.g., when signing up for a class).",
+        "<strong>Performance of a contract</strong> (e.g., enrolment).",
+        "<strong>Legal obligations</strong> and compliance.",
+      ],
+    },
+    {
+      number: "3",
+      title: "Storage & Retention",
+      text: "Your data is securely stored on cloud servers within South Africa or compliant jurisdictions and retained only as necessary.",
+    },
+    {
+      number: "4",
+      title: "Children's Privacy and Parental Consent",
+      text: "As Peninsula Ballet School provides services to children, we are committed to protecting minors' privacy.",
+      items: [
+        "If you are under 18 years old, you may only provide personal information with parental or guardian consent.",
+        "Parents or guardians may request access to, modification of, or deletion of their child's personal data at any time.",
+      ],
+    },
+    {
+      number: "5",
+      title: "How We Use Your Personal Information",
+      items: [
+        "Enrolment and administration of ballet and dance classes",
+        "Communication regarding schedules, events, and important updates",
+        "Billing and invoicing (if applicable)",
+        "Ensuring student safety and emergency contact purposes",
+        "Marketing and promotions, but only with your explicit consent",
+        "Compliance with legal and regulatory obligations",
+      ],
+    },
+    {
+      number: "6",
+      title: "Disclosure of Personal Information",
+      text: "We do not sell or share your personal information with third parties for marketing purposes. However, we may disclose your information:",
+      items: [
+        "To service providers assisting us with operations (e.g., payment processors, IT support)",
+        "If required by law, court order, or government regulation",
+        "To protect our rights, safety, and security",
+      ],
+    },
+    {
+      number: "7",
+      title: "Use of Cookies and Tracking Technologies",
+      paragraphs: [
+        "We use cookies to enhance your browsing experience. Cookies help us remember user preferences and improve website functionality.",
+        "You can disable cookies in your browser settings, but some features of our website may not function properly without them.",
+        "We do not use cookies for intrusive tracking or third-party marketing.",
+      ],
+    },
+    {
+      number: "8",
+      title: "Your Rights Under POPIA",
+      items: [
+        "<strong>Access</strong> – Request a copy of the personal information we hold about you.",
+        "<strong>Correction</strong> – Request corrections to inaccurate or incomplete personal data.",
+        "<strong>Deletion</strong> – Request the deletion of personal information when it is no longer necessary.",
+        "<strong>Objection</strong> – Object to the processing of your personal data for legitimate reasons.",
+        "<strong>Withdraw Consent</strong> – Revoke your consent at any time where processing is based on consent.",
+        "<strong>Lodge a Complaint</strong> – If you believe your data is misused, you may lodge a complaint with the <a href=\"mailto:complaints.IR@justice.gov.za\">Information Regulator of South Africa</a>.",
+      ],
+    },
+    {
+      number: "9",
+      title: "Security Measures",
+      text: "We employ industry-standard security, but no system is 100% secure.",
+    },
+    {
+      number: "10",
+      title: "Third-Party Links",
+      text: "We are not responsible for external sites linked from our website.",
+    },
+    {
+      number: "11",
+      title: "Policy Updates",
+      text: "We may update this policy. Continued use constitutes acceptance of changes.",
+    },
+    {
+      number: "12",
+      title: "Contact Us",
+      paragraphs: [
+        "If you have any privacy-related inquiries:",
+        "Email: <a href=\"mailto:tracychaston@gmail.com\">tracychaston@gmail.com</a>",
+      ],
+    },
+  ],
+};

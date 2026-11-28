@@ -1,0 +1,13 @@
+ballet-dance-studio-theme
+
+node_modules
+dist
+
+.env
+.env.*
+
+.DS_Store
+*.log
+
+.cursor
+.claude

@@ -1,0 +1,371 @@
+/* Mea Culpa lives with the Vue source so the build can find it. */
+@font-face {
+  font-family: "Mea Culpa";
+  src: url("../fonts/MeaCulpa-Regular.ttf") format("truetype");
+  font-weight: normal;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* The theme hides masonry until its own script measures the grid. We do not load that script. */
+.mkdf-portfolio-list-holder.mkdf-pl-masonry .mkdf-pl-inner {
+  opacity: 1;
+}
+
+.mkdf-portfolio-list-holder article .mkdf-pli-image img,
+.mkdf-events-list-item-image-holder img,
+.mkdf-team-image img,
+.mkdf-video-button-image img,
+.home-intro-photo img {
+  width: 100%;
+  display: block;
+  object-fit: cover;
+}
+
+.mkdf-portfolio-list-holder article .mkdf-pli-image img {
+  height: 280px;
+}
+
+.mkdf-page-header .mkdf-main-menu,
+.mkdf-sticky-header .mkdf-main-menu {
+  height: 100%;
+}
+
+.mkdf-page-header .mkdf-position-right-inner,
+.mkdf-sticky-header .mkdf-position-right-inner {
+  height: 100%;
+}
+
+.mkdf-main-menu a.router-link-exact-active .item_text:after {
+  transform: scaleX(1);
+}
+
+/* Mea Culpa draws above the letters. No fixed height, so the word can sit in the middle of the bar. */
+.site-brand {
+  display: inline-block;
+  height: auto;
+  font-family: "Mea Culpa", cursive;
+  font-size: 46px;
+  line-height: 1;
+  color: #000;
+  white-space: nowrap;
+  text-decoration: none;
+}
+
+.mkdf-sticky-header .site-brand {
+  height: auto;
+  font-size: 34px;
+}
+
+.mkdf-mobile-header .site-brand {
+  height: auto;
+  font-size: 30px;
+}
+
+.mkdf-mobile-header .mkdf-position-center {
+  text-align: left;
+  padding-left: 16px;
+}
+
+.mkdf-mobile-nav.is-open {
+  display: block;
+}
+
+.mkdf-mobile-nav ul li a {
+  display: block;
+  padding: 12px 0;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  font-size: 13px;
+  color: #000;
+}
+
+.home-hero {
+  position: relative;
+  height: 78vh;
+  min-height: 520px;
+  background: #e7e7e7;
+  overflow: hidden;
+}
+
+.home-hero-slide {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  transition: opacity 0.6s ease;
+}
+
+.home-hero-slide.is-active {
+  opacity: 1;
+}
+
+.home-hero-slide img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.home-hero-copy {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 40px 16px 80px;
+  color: #000;
+}
+
+.home-hero-copy .mkdf-section-title-holder span.mkdf-st-text {
+  color: #000;
+}
+
+/* Every script heading uses Mea Culpa. Sizes and colors stay as they are, except the hero line above. */
+.mkdf-section-title-holder span.mkdf-st-text,
+.mkdf-testimonials-holder .mkdf-testimonials-heading,
+.mkdf-counter-holder .mkdf-counter,
+.mkdf-countdown .countdown-row .countdown-section .countdown-amount,
+.mkdf-image-with-text-holder span.mkdf-iwt-title,
+.mkdf-number-with-text-holder .mkdf-nwt-number-holder .mkdf-nwt-number,
+.mkdf-pie-chart-holder .mkdf-pc-percentage .mkdf-pc-percent,
+.mkdf-working-hours-holder span.mkdf-wh-text,
+.error404 .mkdf-page-not-found .mkdf-404-title {
+  font-family: "Mea Culpa", cursive;
+}
+
+.home-hero-copy p {
+  max-width: 520px;
+  margin: 18px 0 28px;
+}
+
+.home-hero-nav {
+  position: absolute;
+  z-index: 3;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 46px;
+  height: 46px;
+  border: 0;
+  background: rgba(255, 255, 255, 0.8);
+  cursor: pointer;
+  font-size: 22px;
+}
+
+.home-hero-nav.prev {
+  left: 18px;
+}
+
+.home-hero-nav.next {
+  right: 18px;
+}
+
+.home-hero-dots {
+  position: absolute;
+  z-index: 3;
+  left: 0;
+  right: 0;
+  bottom: 28px;
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+}
+
+.home-hero-dots button {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  border: 1px solid #000;
+  background: transparent;
+  padding: 0;
+  cursor: pointer;
+}
+
+.home-hero-dots button.is-active {
+  background: #000;
+}
+
+.home-block {
+  padding: 93px 0 40px;
+}
+
+.home-intro {
+  padding: 150px 0;
+}
+
+.home-intro-photo img {
+  height: 460px;
+  box-shadow: 20px 20px 0 #fdd8d6;
+}
+
+.home-counters {
+  background-size: cover;
+  background-position: center;
+  padding: 156px 0 135px;
+  color: #fff;
+  text-align: center;
+}
+
+.home-counters .mkdf-counter,
+.home-counters .mkdf-counter-title,
+.home-counters .mkdf-counter-title h5 {
+  color: #fff;
+}
+
+.mkdf-events-list .mkdf-events-list-item {
+  float: left;
+  width: 33.333%;
+  box-sizing: border-box;
+}
+
+.events-page .mkdf-events-list-item {
+  width: 33.333%;
+}
+
+.quote-slide {
+  text-align: center;
+  max-width: 760px;
+  margin: 0 auto;
+}
+
+.quote-nav {
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 24px;
+}
+
+.quote-nav button {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  border: 1px solid #000;
+  background: transparent;
+  cursor: pointer;
+}
+
+.quote-nav button.is-active {
+  background: #000;
+}
+
+.home-quotes {
+  background-size: cover;
+  background-position: center;
+  padding: 40px 0 80px;
+}
+
+.mkdf-team-image img {
+  height: 320px;
+}
+
+.mkdf-team-social-holder {
+  margin-top: 12px;
+}
+
+.mkdf-team-icon {
+  margin: 0 8px;
+  font-size: 16px;
+}
+
+.mkdf-team-icon a {
+  color: #000;
+}
+
+.home-video {
+  position: relative;
+}
+
+.home-video img {
+  width: 100%;
+  max-height: 640px;
+  object-fit: cover;
+}
+
+.mkdf-video-button-play {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  color: #fff;
+  font-size: 72px;
+  line-height: 1;
+}
+
+.home-contact {
+  padding: 93px 0 150px;
+  text-align: center;
+}
+
+.home-contact form {
+  max-width: 760px;
+  margin: 0 auto;
+  text-align: left;
+}
+
+.form-row {
+  display: flex;
+  gap: 20px;
+}
+
+.form-row p {
+  flex: 1;
+}
+
+.form-note {
+  text-align: center;
+  margin-top: 12px;
+}
+
+.about-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 40px 30px;
+  padding: 115px 0 90px;
+}
+
+.about-card h3 {
+  margin: 0 0 12px;
+  text-transform: lowercase;
+}
+
+table.tt_timetable {
+  width: 100%;
+}
+
+table.tt_timetable th,
+table.tt_timetable td {
+  padding: 18px 8px;
+  text-align: center;
+  border: 1px solid #eee;
+}
+
+table.tt_timetable .event_header {
+  color: #000;
+  font-weight: 500;
+}
+
+.page-wrap {
+  padding-bottom: 80px;
+}
+
+@media (max-width: 768px) {
+  .mkdf-events-list .mkdf-events-list-item,
+  .events-page .mkdf-events-list-item {
+    width: 100%;
+  }
+
+  .form-row,
+  .about-grid {
+    display: block;
+  }
+
+  .home-hero {
+    min-height: 420px;
+    height: 70vh;
+  }
+
+  .home-intro {
+    padding: 70px 0;
+  }
+}

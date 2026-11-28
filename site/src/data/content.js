@@ -12,6 +12,16 @@ import fridgeMagnets from "../images/murch/Fridge_magents.jpeg";
 
 export const menu = [
   { label: "Home", to: "/" },
+  // About is hidden until that page is ready.
+  // { label: "About", to: "/about" },
+  { label: "Schedule", to: "/#schedule" },
+  { label: "Teachers", to: "/teachers" },
+  { label: "Testimonials", to: "/#testimonials" },
+  { label: "Merch", to: "/#merch" },
+];
+
+export const footerMenu = [
+  { label: "Home", to: "/" },
   { label: "About", to: "/about" },
   { label: "Schedule", to: "/#schedule" },
   { label: "Teachers", to: "/teachers" },
@@ -100,16 +110,29 @@ export const moreEvents = [
 
 export const quotes = [
   {
-    text: "“Lorem ipsum dolor sit amet, consec tetur adi scing elit, sed do eiusmod tempor incidi dunt ut consec aenean.”",
-    author: "Melisa Bill, parent",
+    text: "My daughter absolutely loves her ballet classes at Peninsula Ballet. Her confidence has grown so much, and she looks forward to every lesson. The teachers are wonderful, patient and genuinely passionate about what they do. We couldn't be happier!",
+    author: "Sarah Mitchell",
+    role: "Parent of a young ballet student",
   },
   {
-    text: "Duis scelerisque purus massa, eu mattis massa accu san sed. Fusce commodo ante sit aenean ante nunc.",
-    author: "Carol Wood, ballerina",
+    text: "What makes Peninsula Ballet special is the lovely atmosphere. The children are encouraged to learn at their own pace while developing discipline, grace and confidence. It's been such a positive experience for our family.",
+    author: "Michelle Adams",
+    role: "Parent of a ballet student",
   },
   {
-    text: "Phasellus sed cursus tellus. Interdum et malesuada faes ante ipsum primis in faucibus proin dignissim aliquam.",
-    author: "Charles Reeve, teacher",
+    text: "From the very first class, we knew we'd found the right place. My little girl has made lovely friends, developed a real love for dancing and is always so proud of what she achieves. Thank you to the teachers for making every class special.",
+    author: "Rebecca Williams",
+    role: "Parent of a young dancer",
+  },
+  {
+    text: "The dedication and care shown by the teachers is exceptional. It's lovely to see how much attention is given to each child's development, not just their dancing ability. Peninsula Ballet has given my daughter something wonderful to look forward to every week.",
+    author: "Lauren Peterson",
+    role: "Parent of a ballet student",
+  },
+  {
+    text: "A beautiful dance school with fantastic teachers. My daughter has grown in confidence, improved her technique and developed friendships that she really treasures. The annual performances are always a highlight for our family!",
+    author: "Amanda Roberts",
+    role: "Parent of a ballet student",
   },
 ];
 

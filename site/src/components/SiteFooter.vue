@@ -41,7 +41,7 @@
               <div class="mkdf-widget-title-holder">
                 <h4 class="mkdf-widget-title">Visit</h4>
               </div>
-              <p v-for="item in menu" :key="item.to">
+              <p v-for="item in footerMenu" :key="item.to">
                 <router-link :to="item.to">{{ item.label }}</router-link>
               </p>
               <p><router-link to="/terms">Terms &amp; Conditions</router-link></p>
@@ -62,7 +62,7 @@
 </template>
 
 <script setup>
-import { menu } from "../data/content.js";
+import { footerMenu } from "../data/content.js";
 import radLogo from "../images/RAD_logo_black_small_mb.jpg";
 
 const year = new Date().getFullYear();

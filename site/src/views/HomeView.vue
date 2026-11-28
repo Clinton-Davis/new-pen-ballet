@@ -43,8 +43,8 @@
         <TeamRow />
       </div>
     </section>
-    <Quotes />
-    <section class="home-block">
+    <Quotes id="testimonials" />
+    <section id="merch" class="home-block">
       <div class="mkdf-row-grid-section">
         <SectionTitle small="shop" title="our merchandise" center />
         <Separator center />
@@ -56,7 +56,7 @@
 </template>
 
 <script setup>
-import { onMounted, onUnmounted } from "vue";
+import { onMounted, onUnmounted, watch } from "vue";
 import { useRoute } from "vue-router";
 import HeroSlider from "../components/HeroSlider.vue";
 import SectionTitle from "../components/SectionTitle.vue";
@@ -72,19 +72,25 @@ import { intro, merch } from "../data/content.js";
 const route = useRoute();
 let timer;
 
-function jumpToSchedule() {
-  if (route.hash !== "#schedule") return;
-  const el = document.getElementById("schedule");
+function jumpToHash() {
+  const id = route.hash.replace("#", "");
+  if (!id) return;
+  const el = document.getElementById(id);
   if (!el) return;
   const top = el.getBoundingClientRect().top + window.scrollY - 120;
   window.scrollTo({ top, behavior: "auto" });
 }
 
-onMounted(() => {
-  jumpToSchedule();
-  // Photos above the schedule can change the page height after the first jump.
-  timer = setTimeout(jumpToSchedule, 300);
-});
+function scheduleJump() {
+  jumpToHash();
+  clearTimeout(timer);
+  // Photos above these sections can change the page height after the first jump.
+  timer = setTimeout(jumpToHash, 300);
+}
+
+watch(() => route.hash, scheduleJump);
+
+onMounted(scheduleJump);
 
 onUnmounted(() => clearTimeout(timer));
 </script>

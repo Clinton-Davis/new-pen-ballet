@@ -9,6 +9,7 @@
         <span class="home-quotes-heading">Testimonials</span>
         <p class="home-quotes-text">{{ quoteText }}</p>
         <span class="home-quotes-author">{{ quotes[current].author }}</span>
+        <span class="home-quotes-role">{{ quotes[current].role }}</span>
         <span class="home-quotes-dashes" aria-hidden="true">— — —</span>
       </div>
       <button type="button" class="home-quotes-arrow is-next" aria-label="Next testimonial" @click="go(1)">

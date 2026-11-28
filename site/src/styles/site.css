@@ -382,6 +382,24 @@
   box-shadow: 20px 20px 0 #fdd8d6;
 }
 
+.home-band {
+  position: relative;
+  overflow: hidden;
+  height: 420px;
+}
+
+.home-band-photo {
+  position: absolute;
+  left: 0;
+  width: 100%;
+  /* Taller than the band so the picture can slide without a blank edge. */
+  top: -70%;
+  height: 240%;
+  background-size: cover;
+  background-position: right center;
+  pointer-events: none;
+}
+
 .home-counters {
   position: relative;
   overflow: hidden;
@@ -852,6 +870,10 @@ table.tt_timetable .event_container {
 }
 
 @media (max-width: 768px) {
+  .home-band {
+    height: 280px;
+  }
+
   .home-quotes {
     padding: 48px 16px;
   }

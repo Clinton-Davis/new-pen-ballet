@@ -27,6 +27,7 @@
         </div>
       </div>
     </section>
+    <PhotoBand />
     <section id="schedule" class="home-block">
       <div class="mkdf-row-grid-section">
         <SectionTitle small="calendar" title="class schedule" center />
@@ -37,18 +38,18 @@
     <Counters />
     <section class="home-block">
       <div class="mkdf-row-grid-section">
-        <SectionTitle small="shop" title="our merchandise" center />
+        <SectionTitle small="sharing the beauty of ballet" title="The people behind the passion" center />
         <Separator center />
-        <MerchList :items="merch" />
-        <p class="merch-note">Merch can be purchased through Tracy.</p>
+        <TeamRow />
       </div>
     </section>
     <Quotes />
     <section class="home-block">
       <div class="mkdf-row-grid-section">
-        <SectionTitle small="sharing the beauty of ballet" title="The people behind the passion" center />
+        <SectionTitle small="shop" title="our merchandise" center />
         <Separator center />
-        <TeamRow />
+        <MerchList :items="merch" />
+        <p class="merch-note">Merch can be purchased through Tracy.</p>
       </div>
     </section>
   </div>
@@ -61,6 +62,7 @@ import HeroSlider from "../components/HeroSlider.vue";
 import SectionTitle from "../components/SectionTitle.vue";
 import Separator from "../components/Separator.vue";
 import Timetable from "../components/Timetable.vue";
+import PhotoBand from "../components/PhotoBand.vue";
 import Counters from "../components/Counters.vue";
 import MerchList from "../components/MerchList.vue";
 import Quotes from "../components/Quotes.vue";

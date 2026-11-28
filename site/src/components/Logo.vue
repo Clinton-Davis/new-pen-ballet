@@ -2,7 +2,7 @@
   <div class="mkdf-logo-wrapper">
     <router-link class="site-brand" to="/">
       <img class="site-mark" :src="mark" alt="" />
-      <span>Peninsula Ballet</span>
+      <span>The Peninsula Ballet</span>
     </router-link>
   </div>
 </template>

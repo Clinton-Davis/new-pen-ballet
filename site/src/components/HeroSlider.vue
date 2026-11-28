@@ -8,7 +8,7 @@
     >
       <img :src="slide.image" :alt="slide.title" />
     </div>
-    <div class="home-hero-copy">
+    <div class="home-hero-copy" :class="{ 'is-light': slides[current].light }">
       <div class="mkdf-section-title-holder mkdf-st-reverse-order">
         <div class="mkdf-st-inner">
           <span class="mkdf-st-text">{{ slides[current].small }}</span>
@@ -16,12 +16,14 @@
         </div>
       </div>
       <p>{{ slides[current].text }}</p>
-      <router-link class="mkdf-btn mkdf-btn-outline" :to="slides[current].to">
-        <span class="mkdf-btn-text">discover</span>
-      </router-link>
+      <a
+        class="mkdf-btn mkdf-btn-outline"
+        :href="enrolmentForm"
+        download="Peninsula_Ballet_Enrolment_form.pdf"
+      >
+        <span class="mkdf-btn-text">{{ slides[current].button || "discover" }}</span>
+      </a>
     </div>
-    <button class="home-hero-nav prev" type="button" aria-label="Previous slide" @click="prev">‹</button>
-    <button class="home-hero-nav next" type="button" aria-label="Next slide" @click="next">›</button>
     <div class="home-hero-dots">
       <button
         v-for="(slide, index) in slides"
@@ -38,6 +40,7 @@
 <script setup>
 import { onMounted, onUnmounted, ref } from "vue";
 import { slides } from "../data/content.js";
+import enrolmentForm from "../pdfs/Peninsula_Ballet_Enrolment_form.pdf";
 
 const current = ref(0);
 const paused = ref(false);
@@ -45,10 +48,6 @@ let timer;
 
 function next() {
   current.value = (current.value + 1) % slides.length;
-}
-
-function prev() {
-  current.value = (current.value - 1 + slides.length) % slides.length;
 }
 
 onMounted(() => {

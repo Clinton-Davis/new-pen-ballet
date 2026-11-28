@@ -1,3 +1,7 @@
+import littleDancer from "../images/little_dancerD.jpg";
+import dancerOnRock from "../images/Dancer_on_rock-min.png";
+import landingSunset from "../images/landingSunset.png";
+
 export const menu = [
   { label: "Home", to: "/" },
   { label: "Blog", to: null },
@@ -9,24 +13,28 @@ export const menu = [
 
 export const slides = [
   {
-    image: "/demo/h1-slide-1.jpg",
-    small: "Let’s dance like",
-    title: "Nobody is Watching",
-    text: "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor ncididunt ut labore et dolore.",
+    image: littleDancer,
+    light: true,
+    small: "Every little girl has a dream",
+    title: "Let yours take flight",
+    text: "Discover the magic of ballet, where little dreams begin and a lifelong love of dance takes shape.",
+    button: "Start dreaming",
     to: "/about",
   },
   {
-    image: "/demo/h1-slide-2.jpg",
-    small: "Can you feel the",
-    title: "Modern Dance Vibe",
-    text: "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor ncididunt ut labore et dolore.",
+    image: dancerOnRock,
+    small: "Grace begins with a single step",
+    title: "Dance. Grow. Shine.",
+    text: "Every step builds confidence, every movement tells a story, and every class brings new possibilities.",
+    button: "Explore the journey",
     to: "/gallery",
   },
   {
-    image: "/demo/h1-slide-3.jpg",
-    small: "Time to become",
-    title: "One with the Moves",
-    text: "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor ncididunt ut labore et dolore.",
+    image: landingSunset,
+    small: "Imagine where dance can take you",
+    title: "Your stage. Your story.",
+    text: "From the first plié to the joy of performing, discover a world where confidence, creativity and dreams flourish.",
+    button: "Join our dance family",
     to: "/contact",
   },
 ];

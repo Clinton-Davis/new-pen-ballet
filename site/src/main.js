@@ -10,9 +10,9 @@ import TeachersView from "./views/TeachersView.vue";
 import TermsView from "./views/TermsView.vue";
 import PrivacyView from "./views/PrivacyView.vue";
 
-import "../../ballet-dance-studio-theme/arabesque/assets/css/modules.css";
-import "../../ballet-dance-studio-theme/arabesque/assets/css/modules-responsive.css";
-import "../../ballet-dance-studio-theme/arabesque/framework/lib/icons-pack/ion-icons/css/ionicons.css";
+import "../../theme-assets/arabesque/assets/css/modules.css";
+import "../../theme-assets/arabesque/assets/css/modules-responsive.css";
+import "../../theme-assets/arabesque/framework/lib/icons-pack/ion-icons/css/ionicons.css";
 import "./styles/site.css";
 
 const router = createRouter({

@@ -122,6 +122,13 @@
   color: #000;
 }
 
+/* The little-dancer wall is too dark for black type. */
+.home-hero-copy.is-light,
+.home-hero-copy.is-light h1,
+.home-hero-copy.is-light .mkdf-section-title-holder span.mkdf-st-text {
+  color: #fff;
+}
+
 /* Every script heading uses Mea Culpa. Sizes and colors stay as they are, except the hero line above. */
 .mkdf-section-title-holder span.mkdf-st-text,
 .mkdf-testimonials-holder .mkdf-testimonials-heading,
@@ -140,25 +147,17 @@
   margin: 18px 0 28px;
 }
 
-.home-hero-nav {
-  position: absolute;
-  z-index: 3;
-  top: 50%;
-  transform: translateY(-50%);
-  width: 46px;
-  height: 46px;
-  border: 0;
-  background: rgba(255, 255, 255, 0.8);
-  cursor: pointer;
-  font-size: 22px;
+/* The theme outline button is pale pink. The hero buttons should read as a soft white. */
+.home-hero .mkdf-btn.mkdf-btn-outline {
+  color: #f7f5f2;
+  border-color: #f7f5f2;
+  background-color: transparent;
 }
 
-.home-hero-nav.prev {
-  left: 18px;
-}
-
-.home-hero-nav.next {
-  right: 18px;
+.home-hero .mkdf-btn.mkdf-btn-outline:hover {
+  color: #fff !important;
+  border-color: #fff !important;
+  background-color: rgba(255, 255, 255, 0.16) !important;
 }
 
 .home-hero-dots {
